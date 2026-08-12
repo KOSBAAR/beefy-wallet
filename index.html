@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse Talent & Creative Agency Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Pulse Agency OS</h1>
+        <p>Talent management + creative production in one place.</p>
+      </div>
+      <button id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main class="layout">
+      <section class="card kpi-grid" aria-label="Agency overview">
+        <article>
+          <h2>Active Talent</h2>
+          <p id="kpiTalent">0</p>
+        </article>
+        <article>
+          <h2>Open Campaigns</h2>
+          <p id="kpiCampaigns">0</p>
+        </article>
+        <article>
+          <h2>Bookings This Month</h2>
+          <p id="kpiBookings">0</p>
+        </article>
+        <article>
+          <h2>Revenue Pipeline</h2>
+          <p id="kpiRevenue">$0</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Talent Roster</h2>
+          <input id="talentSearch" type="search" placeholder="Search by name, role, or city" />
+        </div>
+        <ul id="talentList" class="list"></ul>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>Add Talent</h2>
+          <form id="talentForm" class="form">
+            <label>Name<input name="name" required /></label>
+            <label>Role<input name="role" required placeholder="Actor, Designer, Influencer" /></label>
+            <label>City<input name="city" required /></label>
+            <label>Availability
+              <select name="availability">
+                <option value="Available">Available</option>
+                <option value="Booked">Booked</option>
+                <option value="On Hold">On Hold</option>
+              </select>
+            </label>
+            <button type="submit">Add Talent</button>
+          </form>
+        </div>
+
+        <div>
+          <h2>Create Campaign</h2>
+          <form id="campaignForm" class="form">
+            <label>Client<input name="client" required /></label>
+            <label>Project<input name="project" required /></label>
+            <label>Budget (USD)<input name="budget" type="number" min="0" required /></label>
+            <label>Status
+              <select name="status">
+                <option value="Pitch">Pitch</option>
+                <option value="Production">Production</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </label>
+            <button type="submit">Create Campaign</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Campaign Board</h2>
+        <ul id="campaignList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Upcoming Bookings</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Talent</th>
+              <th>Campaign</th>
+              <th>Rate</th>
+            </tr>
+          </thead>
+          <tbody id="bookingRows"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      Built for talent managers, agents, and creative producers.
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
